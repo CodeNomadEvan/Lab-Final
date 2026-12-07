@@ -1,0 +1,11 @@
+const router = require("express").Router();
+const c = require("../controllers/medicineController");
+const { protect, allowRoles } = require("../middlewares/authMiddleware");
+router.use(protect);
+router.get("/", c.listMedicines);
+router.get("/:id/batches", c.listBatches);
+router.post("/", allowRoles("admin"), c.createMedicine);
+router.patch("/:id", allowRoles("admin"), c.updateMedicine);
+router.delete("/:id", allowRoles("admin"), c.deleteMedicine);
+router.post("/:id/batches", allowRoles("admin"), c.addBatch);
+module.exports = router;
